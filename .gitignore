@@ -1,0 +1,8 @@
+# Mac system files
+.DS_Store
+
+# Design files (too big for GitHub, not needed by the site)
+*.pdf
+
+# Personal Claude settings
+.claude/settings.local.json

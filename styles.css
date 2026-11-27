@@ -1,0 +1,353 @@
+/* =========================================================
+   COLORS & FONTS
+   Every color and font comes from the Figma design.
+   Change one here and it changes everywhere on the site.
+   ========================================================= */
+:root {
+  --cream:    #f2ece2;  /* light backgrounds */
+  --burgundy: #4b0a01;  /* dark section, headings */
+  --gold:     #e1b774;  /* nav links, text on burgundy, border */
+  --brown:    #784c32;  /* "Meet Molly" headings, quote overlay */
+  --blush:    #ddc1c1;  /* contact button */
+  --text:     #332c23;  /* body text */
+
+  --font-serif:  "Playfair Display", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-body:   "Poppins", Arial, sans-serif;
+}
+
+/* =========================================================
+   BASICS
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* nav links glide instead of jumping */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--cream);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Reusable heading styles (used in several sections) */
+.heading-xl {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1.33;
+}
+
+.heading-md {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.33;
+}
+
+.heading-sm {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.33;
+}
+
+/* =========================================================
+   SECTION 1: HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  height: 600px;
+  /* The background color shows until the photo is added */
+  background: #6b5446 url("images/hero.jpg") center / cover no-repeat;
+  color: var(--cream);
+}
+
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 10px;
+}
+
+.nav a {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 175px 20px 0;
+  text-align: center;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1.33;
+}
+
+.hero-tagline {
+  font-family: var(--font-script);
+  font-size: 64px;
+  line-height: 1.25;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 8px;
+  width: 150px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--blush);
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: none;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: var(--cream);
+}
+
+/* =========================================================
+   SECTION 2: CLOTHING MADE WITH INTENTION
+   ========================================================= */
+.intro {
+  padding: 45px 80px 168px;
+  text-align: center;
+}
+
+.intro .heading-xl {
+  color: var(--burgundy);
+}
+
+.intro-text {
+  max-width: 1048px;
+  margin: 14px auto 0;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.arches {
+  display: block;
+  width: 100%;
+  max-width: 1150px;
+  height: auto;
+  margin: 40px auto 0;
+}
+
+/* =========================================================
+   SECTION 3: QUOTE BANNER
+   ========================================================= */
+.quote-banner {
+  min-height: 528px;
+  display: flex;
+  align-items: center;
+  padding: 60px 35px;
+  /* The brown tint is already part of this photo (exported from Figma) */
+  background: #a57c5f url("images/quote-banner.jpg") center / cover no-repeat;
+}
+
+.quote-banner blockquote {
+  font-family: var(--font-script);
+  font-size: 64px;
+  line-height: 1.8;
+  color: #ffffff;
+}
+
+/* =========================================================
+   SECTION 4: MEET MOLLY
+   ========================================================= */
+.about {
+  padding: 70px 67px;
+}
+
+.about-box {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  max-width: 1306px;
+  margin: 0 auto;
+  padding: 58px;
+  border: 3px solid var(--gold);
+}
+
+.about-photo {
+  flex: 0 0 384px;
+  width: 384px;
+  height: 711px;
+  object-fit: cover;
+  background: #d9d9d9; /* shows until the photo is added */
+  /* Rounded top = the arch shape from Figma */
+  border-radius: 192px 192px 0 0 / 205px 205px 0 0;
+}
+
+.about-text {
+  max-width: 648px;
+}
+
+.about-text .heading-md,
+.about-text .heading-sm {
+  color: var(--brown);
+}
+
+.about-text .heading-sm {
+  margin: 30px 0 36px;
+}
+
+/* =========================================================
+   SECTION 5: WHAT WE MAKE TOGETHER
+   ========================================================= */
+.services {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  padding: 136px 80px 150px 96px;
+  background: var(--burgundy);
+  color: var(--gold);
+}
+
+.services-list {
+  max-width: 603px;
+}
+
+.services-list .heading-xl {
+  font-style: italic;
+  margin-bottom: 130px;
+}
+
+.service {
+  max-width: 518px;
+  margin-bottom: 130px;
+}
+
+.service:last-child {
+  margin-bottom: 0;
+}
+
+.service .heading-sm {
+  margin: 8px 0 10px;
+}
+
+/* Two columns: 320px and 272px wide, like in Figma */
+.gallery {
+  flex: 0 0 608px;
+  display: grid;
+  grid-template-columns: 320fr 272fr;
+  grid-auto-rows: 469px;
+  gap: 24px 16px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #d9d9d9; /* shows until the photo is added */
+}
+
+.gallery .wide {
+  grid-column: span 2; /* stretches across both columns */
+}
+
+/* =========================================================
+   SMALLER SCREENS (tablets and phones)
+   These rules only kick in when the window is narrower
+   than the number shown.
+   ========================================================= */
+@media (max-width: 1100px) {
+  .services {
+    flex-direction: column;
+    padding: 80px 40px;
+  }
+
+  .services-list {
+    max-width: none;
+  }
+
+  .services-list .heading-xl,
+  .service {
+    margin-bottom: 60px;
+  }
+
+  .gallery {
+    flex: none;
+    margin-top: 60px;
+    grid-auto-rows: 360px;
+  }
+
+  .about-box {
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .heading-xl   { font-size: 38px; }
+  .heading-md   { font-size: 32px; }
+  .heading-sm   { font-size: 24px; }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    font-size: 14px;
+  }
+
+  .hero-content { padding-top: 160px; }
+  .hero-title   { font-size: 40px; }
+  .hero-tagline { font-size: 40px; }
+
+  .intro        { padding: 40px 20px 80px; }
+  .intro-text   { font-size: 17px; }
+
+  .quote-banner            { min-height: 360px; padding: 40px 20px; }
+  .quote-banner blockquote { font-size: 36px; line-height: 1.5; }
+
+  .about        { padding: 40px 16px; }
+  .about-box    { padding: 24px; }
+  .about-photo  {
+    flex-basis: auto;
+    width: 100%;
+    max-width: 320px;
+    height: 520px;
+    border-radius: 160px 160px 0 0 / 170px 170px 0 0;
+  }
+
+  .services     { padding: 60px 20px; }
+  .gallery      { grid-auto-rows: 220px; gap: 12px; }
+}
