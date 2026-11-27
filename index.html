@@ -6,9 +6,27 @@
   <title>Molly McKinley — Custom Clothing, Heirlooms & Sewing Lessons</title>
   <meta name="description" content="Custom design, heirloom transformations, sewing lessons and styling by Molly McKinley.">
 
+  <!-- Colors the browser's address bar burgundy on Android phones -->
+  <meta name="theme-color" content="#4b0a01">
+
+  <!-- Little icon in the browser tab and home-screen bookmarks -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- Link previews: what shows when the link is texted or posted -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Molly McKinley — Craft that endures. Design that speaks.">
+  <meta property="og:description" content="Custom design, heirloom transformations, sewing lessons and styling.">
+  <meta property="og:url" content="https://psdugger-alt.github.io/molly-website/">
+  <meta property="og:image" content="https://psdugger-alt.github.io/molly-website/images/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,400;1,600;1,700&family=Poppins:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,400;1,600;1,700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Icons (Facebook, Instagram, phone, envelope...) used in the footer -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -18,10 +36,10 @@
 </head>
 <body>
 
-  <!-- hero -->
+  <!-- ========== HERO & NAV ========== -->
   <header class="hero" id="home">
     <nav class="nav" aria-label="Main">
-      <!-- Hamburger button: only shows on phones and small tablets -->
+      <!-- Hamburger: only shows on smaller screens -->
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
@@ -31,23 +49,23 @@
       <div class="nav-links" id="nav-links">
         <a href="#home">HOME</a>
         <a href="#about">ABOUT</a>
-        <a href="#sewing-lessons">SEWING LESSONS</a>
+        <a href="#custom-design">CUSTOM DESIGN</a>
         <a href="#heirloom">HEIRLOOM TRANSFORMATIONS</a>
-        <a href="#styling">PERSONAL STYLING</a>
+        <a href="#sewing-lessons">SEWING LESSONS</a>
+        <a href="#styling">STYLING SERVICES</a>
       </div>
     </nav>
 
     <div class="hero-content">
       <h1 class="hero-title">MOLLY MCKINLEY</h1>
-      <p class="hero-tagline">Craft that endures. Design that speaks.</p>
-      <!-- TODO: put Molly's real email address here -->
-      <a class="button" href="mailto:hello@example.com">contact</a>
+      <p class="hero-tagline"><span>Craft that endures.</span> <span>Design that speaks.</span></p>
+      <a class="button" href="#contact">contact</a>
     </div>
   </header>
 
   <main>
 
-    <!-- SECTION 2: CLOTHING MADE WITH INTENTION -->
+    <!-- ========== CLOTHING MADE WITH INTENTION ========== -->
     <section class="intro">
       <h2 class="heading-xl reveal">CLOTHING MADE WITH INTENTION</h2>
       <p class="intro-text reveal">
@@ -57,7 +75,7 @@
         this is a space where craft meets care.
       </p>
 
-      <!-- arch-photo -->
+      <!-- Photo clipped to three overlapping arches -->
       <svg class="arches reveal" viewBox="-20 0 1150 871" role="img" aria-label="Green fabric with sewing thread, shown through three arched windows">
         <defs>
           <clipPath id="arch-shape">
@@ -72,7 +90,7 @@
       </svg>
     </section>
 
-    <!-- SECTION 3: QUOTE BANNER -->
+    <!-- ========== QUOTE BANNER ========== -->
     <section class="quote-banner">
       <blockquote class="reveal">
         "Clothing is the most personal form of architecture.<br>
@@ -80,7 +98,7 @@
       </blockquote>
     </section>
 
-    <!--  SECTION 4: MEET MOLLY  -->
+    <!-- ========== MEET MOLLY ========== -->
     <section class="about" id="about">
       <div class="about-box">
         <img class="about-photo reveal" src="images/molly.png" alt="Portrait of Molly McKinley">
@@ -99,7 +117,7 @@
       </div>
     </section>
 
-    <!-- SECTION 5: WHAT WE MAKE TOGETHER  -->
+    <!-- ========== WHAT WE MAKE TOGETHER ========== -->
     <section class="services" id="services">
       <div class="services-list">
         <h2 class="heading-xl reveal">WHAT WE MAKE TOGETHER</h2>
@@ -129,7 +147,7 @@
         </article>
       </div>
 
-      <!-- Photo grid  -->
+      <!-- Photo grid (on smaller screens these slot in between the services) -->
       <div class="gallery">
         <img class="reveal" src="images/gallery-2.png" alt="Dress form being measured with a tape measure">
         <img class="reveal" src="images/gallery-1.png" alt="Child's white dress hanging by a window">
@@ -139,7 +157,126 @@
       </div>
     </section>
 
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testimonials" id="testimonials">
+      <h2 class="heading-md reveal">TESTIMONIALS</h2>
+      <h3 class="heading-sm reveal">Kind words from our clients.</h3>
+
+      <!-- TODO: replace the placeholder text and names with real client quotes -->
+      <div id="testimonial-slider" class="testimonial-slider reveal">
+        <div class="testimonial-track">
+          <div class="testimonial">
+            <div class="content">
+              <p class="description">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur, repudiandae voluptas. Aliquam, amet aperiam assumenda aut dicta et excepturi exercitationem, maxime minima molestiae necessitatibus nulla odit possimus sunt voluptate voluptatibus!
+              </p>
+              <h3 class="testimonial-title">
+                williamson
+                <small>Web Developer 1</small>
+              </h3>
+            </div>
+          </div>
+          <div class="testimonial">
+            <div class="content">
+              <p class="description">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur, repudiandae voluptas. Aliquam, amet aperiam assumenda aut dicta et excepturi exercitationem, maxime minima molestiae necessitatibus nulla odit possimus sunt voluptate voluptatibus!
+              </p>
+              <h3 class="testimonial-title">
+                kristiana
+                <small>Web Designer 2</small>
+              </h3>
+            </div>
+          </div>
+          <div class="testimonial">
+            <div class="content">
+              <p class="description">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur, repudiandae voluptas. Aliquam, amet aperiam assumenda aut dicta et excepturi exercitationem, maxime minima molestiae necessitatibus nulla odit possimus sunt voluptate voluptatibus!
+              </p>
+              <h3 class="testimonial-title">
+                steve thomas
+                <small>Web Designer 3</small>
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- script.js adds one dot per testimonial -->
+        <div class="testimonial-dots" aria-label="Choose a testimonial"></div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="contact">
+    <div class="main-content">
+
+      <div class="box">
+        <h2>About</h2>
+        <div class="content">
+          <p>
+            Custom design, heirloom transformations, sewing lessons and styling —
+            every piece built around you, your vision and your story.
+          </p>
+          <!-- TODO: replace each # with Molly's real profile link (delete any she doesn't use) -->
+          <div class="social">
+            <a href="#" aria-label="Instagram"><span class="fab fa-instagram"></span></a>
+            <a href="#" aria-label="Facebook"><span class="fab fa-facebook-f"></span></a>
+            <a href="#" aria-label="Pinterest"><span class="fab fa-pinterest-p"></span></a>
+            <a href="#" aria-label="YouTube"><span class="fab fa-youtube"></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio box">
+        <h2>Studio</h2>
+        <!-- TODO: put Molly's real city, phone and email here -->
+        <div class="content">
+          <div>
+            <span class="fas fa-map-marker-alt"></span>
+            <span>City, State</span>
+          </div>
+          <div class="phone">
+            <span class="fas fa-phone-alt"></span>
+            <a href="tel:+10000000000">(000) 000-0000</a>
+          </div>
+          <div>
+            <span class="fas fa-envelope"></span>
+            <a href="mailto:hello@example.com">hello@example.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Contact</h2>
+        <div class="content">
+          <!-- data-email is where messages go (see script.js) -->
+          <form class="contact-form" action="#" data-email="hello@example.com">
+            <label for="contact-email">Email *</label>
+            <input id="contact-email" name="email" type="email" required>
+            <div class="msg">
+              <label for="contact-message">Message *</label>
+              <textarea id="contact-message" name="message" rows="3" required></textarea>
+            </div>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom">
+      <span class="far fa-copyright"></span>
+      <span>2026 Molly McKinley. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Jump to top: a plain link, so it works even without JavaScript -->
+  <a class="to-top" href="#home" aria-label="Back to top">
+    <svg viewBox="0 0 16 10" aria-hidden="true">
+      <polyline points="1,9 8,2 15,9" />
+    </svg>
+  </a>
 
 </body>
 </html>

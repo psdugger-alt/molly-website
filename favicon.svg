@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Burgundy tile with a gold arch, matching the site -->
+  <rect width="64" height="64" rx="12" fill="#4b0a01"/>
+  <path d="M20 52 V30 A12 12 0 0 1 44 30 V52" fill="none" stroke="#e1b774" stroke-width="3"/>
+  <path d="M15 54 V30 A17 17 0 0 1 49 30 V54" fill="none" stroke="#e1b774" stroke-width="1.5" opacity="0.6"/>
+</svg>
