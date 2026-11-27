@@ -11,6 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,400;1,600;1,700&family=Poppins:wght@400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Tells the CSS that JavaScript is on, so scroll fades can start hidden -->
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -36,8 +40,8 @@
 
     <!-- SECTION 2: CLOTHING MADE WITH INTENTION -->
     <section class="intro">
-      <h2 class="heading-xl">CLOTHING MADE WITH INTENTION</h2>
-      <p class="intro-text">
+      <h2 class="heading-xl reveal">CLOTHING MADE WITH INTENTION</h2>
+      <p class="intro-text reveal">
         We don't do fast fashion or cookie-cutter costumes. Every piece that leaves
         this studio is built around you — your vision, your body, your story. Whether
         you're transforming a treasured heirloom or learning to sew your first seam,
@@ -45,7 +49,7 @@
       </p>
 
       <!-- arch-photo -->
-      <svg class="arches" viewBox="-20 0 1150 871" role="img" aria-label="Green fabric with sewing thread, shown through three arched windows">
+      <svg class="arches reveal" viewBox="-20 0 1150 871" role="img" aria-label="Green fabric with sewing thread, shown through three arched windows">
         <defs>
           <clipPath id="arch-shape">
             <path d="M414 748 H0 V216 C0 216 -16 0 199 0 C414 0 414 216 414 216 Z" />
@@ -61,7 +65,7 @@
 
     <!-- SECTION 3: QUOTE BANNER -->
     <section class="quote-banner">
-      <blockquote>
+      <blockquote class="reveal">
         "Clothing is the most personal form of architecture.<br>
         Every stitch is a decision made for you."
       </blockquote>
@@ -70,9 +74,9 @@
     <!--  SECTION 4: MEET MOLLY  -->
     <section class="about" id="about">
       <div class="about-box">
-        <img class="about-photo" src="images/molly.png" alt="Portrait of Molly McKinley">
+        <img class="about-photo reveal" src="images/molly.png" alt="Portrait of Molly McKinley">
 
-        <div class="about-text">
+        <div class="about-text reveal">
           <h2 class="heading-md">MEET MOLLY</h2>
           <h3 class="heading-sm">Designer. Maker. Your Creative Collaborator.</h3>
           <p>
@@ -89,27 +93,27 @@
     <!-- SECTION 5: WHAT WE MAKE TOGETHER  -->
     <section class="services" id="services">
       <div class="services-list">
-        <h2 class="heading-xl">WHAT WE MAKE TOGETHER</h2>
+        <h2 class="heading-xl reveal">WHAT WE MAKE TOGETHER</h2>
 
-        <article class="service" id="custom-design">
+        <article class="service reveal" id="custom-design">
           <h3 class="heading-md">CUSTOM DESIGN</h3>
           <p class="heading-sm">Something entirely yours.</p>
           <p>Built from scratch, fitted to you, designed around your vision. Every custom piece begins with a consultation and ends with a garment that fits like it was always meant to exist.</p>
         </article>
 
-        <article class="service" id="heirloom">
+        <article class="service reveal" id="heirloom">
           <h3 class="heading-md">HEIRLOOM TRANSFORMATIONS</h3>
           <p class="heading-sm">Old love, new life.</p>
           <p>Your grandmother's gown. Your mother's veil. Pieces too meaningful to let go of deserve a second story. We restore, reconstruct, and reimagine with full respect for what came before.</p>
         </article>
 
-        <article class="service" id="sewing-lessons">
+        <article class="service reveal" id="sewing-lessons">
           <h3 class="heading-md">SEWING LESSONS</h3>
           <p class="heading-sm">Learn the craft that made this.</p>
           <p>Whether you're an absolute beginner or looking to level up your skills, lessons are tailored to your goals and paced to fit your life. You'll leave with real skills — not just a finished project.</p>
         </article>
 
-        <article class="service" id="styling">
+        <article class="service reveal" id="styling">
           <h3 class="heading-md">STYLING SERVICES</h3>
           <p class="heading-sm">The finishing touch.</p>
           <p>Not sure how to bring it all together? Styling sessions help you build a cohesive look — from fit and silhouette to accessories and final details.</p>
@@ -117,7 +121,7 @@
       </div>
 
       <!-- Photo grid  -->
-      <div class="gallery">
+      <div class="gallery reveal">
         <img src="images/gallery-2.png" alt="Dress form being measured with a tape measure">
         <img src="images/gallery-1.png" alt="Child's white dress hanging by a window">
         <img class="wide" src="images/gallery-3.png" alt="Hats and accessories in the studio">
