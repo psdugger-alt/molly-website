@@ -20,12 +20,21 @@
 
   <!-- hero -->
   <header class="hero" id="home">
-    <nav class="nav">
-      <a href="#home">HOME</a>
-      <a href="#about">ABOUT</a>
-      <a href="#sewing-lessons">SEWING LESSONS</a>
-      <a href="#heirloom">HEIRLOOM TRANSFORMATIONS</a>
-      <a href="#styling">PERSONAL STYLING</a>
+    <nav class="nav" aria-label="Main">
+      <!-- Hamburger button: only shows on phones and small tablets -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#sewing-lessons">SEWING LESSONS</a>
+        <a href="#heirloom">HEIRLOOM TRANSFORMATIONS</a>
+        <a href="#styling">PERSONAL STYLING</a>
+      </div>
     </nav>
 
     <div class="hero-content">
@@ -121,12 +130,12 @@
       </div>
 
       <!-- Photo grid  -->
-      <div class="gallery reveal">
-        <img src="images/gallery-2.png" alt="Dress form being measured with a tape measure">
-        <img src="images/gallery-1.png" alt="Child's white dress hanging by a window">
-        <img class="wide" src="images/gallery-3.png" alt="Hats and accessories in the studio">
-        <img src="images/gallery-5.png" alt="">
-        <img src="images/gallery-4.png" alt="">
+      <div class="gallery">
+        <img class="reveal" src="images/gallery-2.png" alt="Dress form being measured with a tape measure">
+        <img class="reveal" src="images/gallery-1.png" alt="Child's white dress hanging by a window">
+        <img class="wide reveal" src="images/gallery-3.png" alt="Hats and accessories in the studio">
+        <img class="reveal" src="images/gallery-5.png" alt="">
+        <img class="reveal" src="images/gallery-4.png" alt="">
       </div>
     </section>
 

@@ -71,9 +71,18 @@ img {
   top: 0;
   left: 0;
   right: 0;
+  z-index: 10;
+  padding: 15px 10px;
+}
+
+.nav-links {
   display: flex;
   justify-content: space-around;
-  padding: 15px 10px;
+}
+
+/* The hamburger button is hidden on big screens */
+.nav-toggle {
+  display: none;
 }
 
 .nav a {
@@ -268,11 +277,16 @@ img {
 @media (max-width: 1100px) {
   .services {
     flex-direction: column;
+    gap: 0;
     padding: 80px 40px;
   }
 
-  .services-list {
-    max-width: none;
+  /* "display: contents" removes the two column boxes, so the headings,
+     services and photos all line up in one column. Then "order" sets
+     the sequence: text, photo, text, photo... */
+  .services-list,
+  .gallery {
+    display: contents;
   }
 
   .services-list .heading-xl,
@@ -280,10 +294,32 @@ img {
     margin-bottom: 60px;
   }
 
-  .gallery {
-    flex: none;
-    margin-top: 60px;
-    grid-auto-rows: 360px;
+  /* Center the heading and service text (photos stay full width) */
+  .services-list .heading-xl,
+  .service {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .services-list .heading-xl     { order: 1; }
+  #custom-design                 { order: 2; }
+  .gallery img:nth-child(1)      { order: 3; }
+  #heirloom                      { order: 4; }
+  .gallery img:nth-child(2)      { order: 5; }
+  #sewing-lessons                { order: 6; }
+  .gallery img:nth-child(3)      { order: 7; }
+  #styling                       { order: 8; }
+
+  .gallery img {
+    height: 420px;
+    margin-bottom: 60px;
+  }
+
+  /* The last two photos repeat the first two, so hide them here */
+  .gallery img:nth-child(4),
+  .gallery img:nth-child(5) {
+    display: none;
   }
 
   .about-box {
@@ -296,13 +332,6 @@ img {
   .heading-xl   { font-size: 38px; }
   .heading-md   { font-size: 32px; }
   .heading-sm   { font-size: 24px; }
-
-  .nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 18px;
-    font-size: 14px;
-  }
 
   .hero-content { padding-top: 160px; }
   .hero-title   { font-size: 40px; }
@@ -325,7 +354,9 @@ img {
   }
 
   .services     { padding: 60px 20px; }
-  .gallery      { grid-auto-rows: 220px; gap: 12px; }
+  .gallery img  { height: 280px; margin-bottom: 48px; }
+  .services-list .heading-xl,
+  .service      { margin-bottom: 48px; }
 }
 
 /* =========================================================
@@ -343,14 +374,12 @@ img {
   to   { opacity: 1; }
 }
 
-/* --- On page load: hero photo, then nav, then each line of text --- */
 .hero                  { animation: fade-in 1.2s ease-out both; }
 .nav                   { animation: fade-in 1s ease-out 0.4s both; }
 .hero-title            { animation: fade-up 1s ease-out 0.6s both; }
 .hero-tagline          { animation: fade-up 1s ease-out 1s both; }
 .hero-content .button  { animation: fade-up 1s ease-out 1.4s both; }
 
-/* --- Nav links fade a little when you hover them --- */
 .nav a {
   transition: opacity 0.3s ease;
 }
@@ -359,9 +388,6 @@ img {
   opacity: 0.65;
 }
 
-/* --- On scroll: things with class="reveal" fade up into view ---
-   (script.js adds "is-visible" when each one reaches the screen.
-   The "js" class means these only hide if JavaScript is working.) */
 .js .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -373,14 +399,12 @@ img {
   transform: translateY(0);
 }
 
-/* Small delays so side-by-side items fade in one after the other */
 .intro-text.reveal  { transition-delay: 0.15s; }
 .arches.reveal      { transition-delay: 0.3s; }
 .about-text.reveal  { transition-delay: 0.25s; }
-.gallery.reveal     { transition-delay: 0.2s; }
+.gallery .reveal    { transition-delay: 0.15s; }
 
-/* --- Turn all of this off for people who've asked their device
-       for less motion (an accessibility setting) --- */
+/* --- accessibility - motion --- */
 @media (prefers-reduced-motion: reduce) {
   .hero, .nav, .hero-title, .hero-tagline, .hero-content .button {
     animation: none;
@@ -390,5 +414,92 @@ img {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* hamburger-menu */
+@media (max-width: 900px) {
+  .nav {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 16px;
+  }
+
+
+  .nav-toggle {
+    position: relative;
+    z-index: 2; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0 8px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  
+  .nav.is-open .nav-toggle-bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav.is-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .nav.is-open .nav-toggle-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+ 
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 40px 24px;
+    background: rgba(75, 10, 1, 0.97); /* burgundy */
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+
+  .nav.is-open .nav-links {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-links a {
+    font-size: 26px;
+  }
+
+  .nav.is-open .nav-links a {
+    animation: fade-up 0.5s ease-out both;
+  }
+
+  .nav.is-open .nav-links a:nth-child(1) { animation-delay: 0.05s; }
+  .nav.is-open .nav-links a:nth-child(2) { animation-delay: 0.12s; }
+  .nav.is-open .nav-links a:nth-child(3) { animation-delay: 0.19s; }
+  .nav.is-open .nav-links a:nth-child(4) { animation-delay: 0.26s; }
+  .nav.is-open .nav-links a:nth-child(5) { animation-delay: 0.33s; }
+}
+
+/* Stops the page behind the open menu from scrolling */
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links,
+  .nav-toggle-bar,
+  .nav.is-open .nav-links a {
+    transition: none;
+    animation: none;
   }
 }
